@@ -142,7 +142,7 @@ LADDER = [
     ('Scooby, paper version', sc_paper_by, SCOOBY_PAPER, 'model'),
     ('Scooby, code version', sc_code_by, SCOOBY, 'model'),
     ('sequencing depth only', DEPTH_ONLY, NOINFO, 'floor'),
-    ('gene programs shuffled\nbetween nuclei', PROGRAMS_SHUFFLED, NOINFO, 'floor'),
+    ('27 programs shuffled\nbetween nuclei', PROGRAMS_SHUFFLED, NOINFO, 'floor'),
     ('nuclei shuffled', floor_mean, NOINFO, 'floor'),
 ]
 
@@ -155,7 +155,7 @@ fig.text(0.175, 0.972, 'HOUND against published and standard baselines',
 
 # ---- panel A
 fig.text(0.035, 0.930, 'A', fontsize=17, fontweight='bold', color=INK, va='top')
-fig.text(0.072, 0.930, 'Accuracy for the training compute it costs',
+fig.text(0.072, 0.930, 'Development score by training compute',
          fontsize=15, color=INK, va='top')
 
 axA = fig.add_axes([0.105, 0.640, 0.855, 0.250])
@@ -244,7 +244,7 @@ axB.set_axisbelow(True)
 
 fig.text(0.072, 0.088,
          '554 held-out nuclei, development peaks, for every row of both panels.\n'
-         "100% = one half of each nucleus's reads predicting the other half.\n"
+         "100% = the reliability ceiling estimated from split counts.\n"
          "Scooby's nucleus description uses RNA and ATAC; HOUND's uses RNA only.",
          fontsize=13.5, color=INK, va='top', linespacing=1.5)
 

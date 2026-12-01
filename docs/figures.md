@@ -16,3 +16,13 @@ The eight rows follow the numbering of the current report figures. Each figure n
 The pooled score is the Pearson correlation between measured and predicted nucleus-by-peak residuals, divided by a split-half reliability ceiling. Per-nucleus depth and per-peak means are removed. Training-curve bands show the range across seeds. Paired score intervals resample genomic windows. Candidate metrics use their own holdouts and denominators.
 
 The report concerns measured or predicted accessibility. Nearest-gene labels are positional annotations. These analyses do not measure reporter activity or validate endogenous enhancer-to-gene regulation.
+
+## Build the illustrated Word report
+
+After rendering all eight figures, place their PNGs under `figures/` beside the lab's private `FINAL_REPORT_with_figures.md`. From that manuscript directory, run the following command with Pandoc. Set `RELEASE` to the absolute path of this clone. The layout filter starts each figure on its own page and scales the image for print.
+
+```sh
+pandoc FINAL_REPORT_with_figures.md --from markdown --to docx \
+    --lua-filter "$RELEASE/workflow/report_layout.lua" \
+    --output HOUND_final_report.docx
+```

@@ -52,7 +52,7 @@ for i, (c, t) in enumerate([(LAB, 'lab data'), (PRE, 'pretrained'), (OURS, 'trai
 
 data = box(3, 93.0, 94, LAB, 'Paired single-nucleus RNA + ATAC, mouse midbrain dopamine neurons',
            ['2 pooled libraries, 8 animals each  ->  3,114 nuclei, 18 subtypes, 3 families',
-            '2,560 fitting nuclei;  554 never used to fit any parameter'])
+            '2,878 reference-fit nuclei; 2,560 in phase 2; 554 held out of fitting'])
 rna = box(3, 80.0, 45, LAB, 'RNA counts per nucleus',
           ['permitted genes only: nothing', 'overlapping a held-out region'])
 dna = box(52, 80.0, 45, LAB, 'mm10 sequence',
@@ -76,13 +76,13 @@ ev = box(3, 18.0, 94, EVAL, 'Scored on held-out genome fold 4, in the 554 held-o
          [r"predicted rate $\lambda$ against observed counts $y$: remove each peak's mean openness and each",
           "nucleus's depth, correlate, divide by the data's own ceiling.  0 = no cell signal, 1 = that limit",
           'The best training pass was chosen on these same nuclei, so the score carries that optimism.',
-          'Genome fold 3 is sealed: no stage above has ever read it.'], bs=12.3)
+          'This report uses development outcomes from genome fold 4.'], bs=12.3)
 box(2, 3.2, 30.5, USE, 'Benchmark',
     ['development score and', 'training compute compared', 'with Scooby'], ts=13.2, bs=12.2)
 box(34.7, 3.2, 30.5, USE, 'Enhancer candidates',
     ['per family, per subtype,', 'and along variation within', 'one subtype'], ts=13.2, bs=12.2)
-box(67.4, 3.2, 30.5, USE, 'Sequence design',
-    ['edits and built-from-scratch', 'elements scored by the model', '(predicted, not yet tested)'],
+box(67.4, 3.2, 30.5, USE, 'Cell state',
+    ['continuous gene programs', 'compared with family', 'and subtype labels'],
     ts=13.2, bs=12.2)
 
 link(data, rna); link(data, dna); link(rna, schpf); link(dna, borzoi)
