@@ -43,6 +43,7 @@ def header(fig, y, letter, title, sub=None):
 
 GAIN = [(name, 100 * (score(arm) - score('depth')), color) for name, arm, color in [
     ('family label', 'family', '#9dbfe3'), ('subtype label', 'subtype', '#1f5a96'),
+    ('16 gene programs\n(smaller model\nthan labels)', 'k16', '#e0a27c'),
     ('40 gene programs', 'k40', PROG_C)]]
 
 
@@ -70,16 +71,14 @@ def draw(final=FINAL):
     # ---- B: what each description adds
     fig.text(0.03, 0.435, 'B', fontsize=18, fontweight='bold', color=INK, va='top')
     fig.text(0.07, 0.435, 'Gain in development score over sequencing depth alone', fontsize=16, color=INK, va='top')
-    b = fig.add_axes([0.27, 0.10, 0.64, 0.27])
+    b = fig.add_axes([0.30, 0.08, 0.60, 0.30])
     for i, (name, v, col) in enumerate(GAIN):
-        b.barh(i, v, color=col, height=0.6)
-        b.text(v + 0.2, i, f'+{v:.1f}', va='center', fontsize=16, color=INK, fontweight='bold' if i == 2 else 'normal')
-    b.set_yticks(range(len(GAIN))); b.set_yticklabels([g[0] for g in GAIN], fontsize=15)
-    b.set_xlim(0, 15.5); b.set_xticks([0, 4, 8, 12]); b.set_ylim(-0.6, 2.6); b.grid(axis='y', visible=False)
+        b.barh(i, v, color=col, height=0.62)
+        lab = f'+{v:.1f}' + (f'   {v / GAIN[1][1]:.1f}\u00d7 labels' if 'programs' in name else '')
+        b.text(v + 0.2, i, lab, va='center', fontsize=15.5, color=INK, fontweight='bold' if i == len(GAIN) - 1 else 'normal')
+    b.set_yticks(range(len(GAIN))); b.set_yticklabels([g[0] for g in GAIN], fontsize=14.5)
+    b.set_xlim(0, 17.5); b.set_xticks([0, 4, 8, 12]); b.set_ylim(-0.6, len(GAIN) - 0.4); b.grid(axis='y', visible=False)
     b.set_xlabel('percentage points (held-out nuclei, frozen Borzoi)')
-    x = 13.6                                                                          # bracket: programs vs subtype
-    b.plot([x - 0.25, x, x, x - 0.25], [1, 1, 2, 2], color=INK, lw=1.8, clip_on=False)
-    b.text(x + 0.2, 1.5, f'{GAIN[2][1] / GAIN[1][1]:.1f}\u00d7', va='center', fontsize=18, fontweight='bold', color=PROG_C)
     if final:
         fig.text(0.03, 0.015, f'After HOUND training (mean of {final["seeds"]} seeds): programs {final["programs"]:.1f}%, '
                  f'labels {final["subtype"]:.1f}%', fontsize=13.5, color=INK, va='bottom')

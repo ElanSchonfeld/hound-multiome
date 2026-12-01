@@ -79,6 +79,8 @@ python "$RELEASE/figures/fig8_extract.py" "$HOUND_CODE/reports/final_report/data
 
 The three recipes use stored fragments, merged events, and merged events plus sparse distal training regions, respectively. Scoring uses merged events for all three. Script 839 chooses the maximum development score separately for each seed, then summarizes across seeds. Script 844 reconstructs the paired window bootstrap at those checkpoints. The same genomic regions and nuclei participate in selection and reporting, so these are development estimates.
 
+For Figure 8, the labels stage also scores the registered 16-program predictions against subtype labels. Its paired genomic-window bootstrap interval is the `k16_vs_subtype` row of `label_arms/frozen/panel/deltas_vs_reference.csv` under the HOUND rebuild directory.
+
 ## 4. Fit the matched Scooby benchmark
 
 Run `bash "$RELEASE/workflow/scooby.sh" data` in the Scooby data-builder environment with `samtools` and `pip install snapatac2-scooby`. In a separate environment, install the PoissonMultiVI fork with `pip install 'git+https://github.com/lauradmartens/scvi-tools.git@poissonmultivi'` and run `bash "$RELEASE/workflow/scooby.sh" embedding`. The embedding uses RNA counts and ATAC fragment counts, excludes evaluation regions, fits only on training nuclei and applies the fitted encoder to held-out nuclei. The pinned training version and its dependencies are documented in the [upstream Scooby installation guide](https://github.com/gagneurlab/scooby/blob/061b7a2275a5f8f5ffb53ae6f7f2d34e3622a7ee/README.rst).

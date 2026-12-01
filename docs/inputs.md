@@ -23,7 +23,7 @@ cross_species/hound_local_program_diagnostic/v1/
 _reference/refetch_20261114/
 ```
 
-The figure settings schema has five keys. `gallery_cache` is the path of the exact ALT3 gallery cache relative to the private analysis directory. `gallery_picks` maps displayed subtype names, in row order, to a one-based pick rank and nearest gene. `within_example` is a three-item array containing subtype, one-based rank and nearest gene. `label_embedding` names the CSV with `nucleus, subtype, family, UMAP1, UMAP2`. `recorded_scores` maps `depth, k27_permuted, family, subtype, k40` to fractional pooled correlations. The first two scores come from the registered K panel and the last three from the frozen label panel. The plotting code converts them to percentages exactly once.
+The figure settings schema has five keys. `gallery_cache` is the path of the exact ALT3 gallery cache relative to the private analysis directory. `gallery_picks` maps displayed subtype names, in row order, to a one-based pick rank and nearest gene. `within_example` is a three-item array containing subtype, one-based rank and nearest gene. `label_embedding` names the CSV with `nucleus, subtype, family, UMAP1, UMAP2`. `recorded_scores` maps `depth, k27_permuted, k16, family, subtype, k40` to fractional pooled correlations. The first three scores come from the registered K panel and the last three from the frozen label panel. The plotting code converts them to percentages exactly once.
 
 ## Public references
 

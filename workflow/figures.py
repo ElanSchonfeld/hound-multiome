@@ -18,7 +18,7 @@ def main():
     parser.add_argument('--output', required=True, type=Path, help='Directory for regenerated PNG and PDF pairs')
     parser.add_argument('--only', type=int, nargs='+', choices=range(1, 9), default=list(PLOTS))
     parser.add_argument('--label-panel', type=Path, help='Use fresh 850 frozen panel.csv for Figure 8')
-    parser.add_argument('--k-panel', type=Path, help='Use fresh 829 registered panel.csv for the depth and permutation arms')
+    parser.add_argument('--k-panel', type=Path, help='Use fresh 829 registered panel.csv for the depth, permutation and 16-program arms')
     args = parser.parse_args()
     for p in (args.inputs, args.data, args.settings, args.label_panel, args.k_panel):
         if p and not p.exists():

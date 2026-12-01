@@ -105,11 +105,12 @@ def score(cfg, at, seed):
     out = out_dir(cfg, at, seed); rates = out / 'rates'; rates.mkdir(parents=True, exist_ok=True)
     if at == 'frozen':
         base = json.loads((Path(cfg['root']) / cfg['out'] / 'registered/panel/panel_config.json').read_text())
-        for a in ('k40', 'depth'):
+        for a in ('k40', 'k16', 'depth'):
             link = rates / f'{a}.npy'
             if not link.exists(): link.symlink_to(Path(cfg['root']) / cfg['out'] / 'registered/rates' / f'{a}.npy')
         arms = [dict(name='k40', family='40 programs + depth (registered rung 0)', rates='k40'),
                 dict(name='subtype', family='subtype label + depth', rates='subtype', reference='k40'),
+                dict(name='k16_vs_subtype', family='16 programs + depth', rates='k16', reference='subtype'),
                 dict(name='family', family='family label + depth', rates='family', reference='k40'),
                 dict(name='depth', family='depth only', rates='depth', reference='k40'),
                 dict(name='subtype_vs_depth', family='subtype label + depth', rates='subtype', reference='depth')]
