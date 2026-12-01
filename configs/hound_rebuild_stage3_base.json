@@ -1,0 +1,15 @@
+{
+  "purpose": "Script 834 base config: the mouse HOUND rebuild's own upstream products for stage 3 (docs/hound_rebuild/plan.md).",
+  "rebuild_config": "configs/hound_rebuild.json",
+  "schpf_k": 40,
+  "reference": "trunk_tower_lr0.0003_acc4_clip1.0_wu50_ordered_rep9373",
+  "reference_step": 18746,
+  "v2_root": "/HOUND_WORK/hound_rebuild/V2",
+  "borzoi_config": "/HOUND_DATA/mouse/adult/mcgill_multiome/cleanstart/baseline_v2/borzoi_v1/checkpoint/config.json",
+  "borzoi_weights": "/HOUND_DATA/mouse/adult/mcgill_multiome/cleanstart/baseline_v2/borzoi_v1/checkpoint/model.safetensors",
+  "borzoi_weights_sha256": "4e5dd67d1f58696457347d7dbe36f55b612d518bc32288f8c6da9f5d54bbb986",
+  "prepared": "/HOUND_WORK/hound_rebuild/selection/k40/stage3_prepared.npz",
+  "source_dir": "/HOUND_DATA/cross_species/hound_v3_stage2_reopen/from_drive/shortened_7e7c605458a0",
+  "parent": "/HOUND_WORK/hound_rebuild/count",
+  "stage3_root": "/HOUND_WORK/hound_rebuild/stage3"
+}

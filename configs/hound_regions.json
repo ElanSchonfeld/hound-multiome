@@ -1,0 +1,210 @@
+{
+  "experiment": "hound_regions (script 802). HOUND change 1: train HOUND's cell-specific step on the regions it currently skips.",
+  "question": "@private:question",
+  "seed": 42,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "parent_arm": "mouseonlygtev",
+  "arms": {
+    "regsame": {
+      "class": "same",
+      "meaning": "identity arm: the new launcher with the UNCHANGED region set; must reproduce script 790 exactly"
+    },
+    "regA": {
+      "class": "A",
+      "meaning": "current set + well-covered distal regions that were held aside"
+    },
+    "regB": {
+      "class": "B",
+      "meaning": "current set + sparse distal regions (20 to 99 reads)"
+    },
+    "regC": {
+      "class": "C",
+      "meaning": "current set + well-covered regions within 2 kb of a transcript start"
+    }
+  },
+  "classes": {
+    "nuclei": "the 2,560 training nuclei only (prepared['fit']); the 554 held-out nuclei are never read",
+    "counts": "fragments overlapping the region (script 797 recount_train.npz, equal to the trainer's stored counts)",
+    "tss_flank": 2000,
+    "min_reads": 100,
+    "min_nuclei": 20,
+    "sparse_floor_reads": 20,
+    "A": "distal, >= min_reads and >= min_nuclei, outside the inner selection windows, not in the current training set",
+    "B": "@private:classes/B",
+    "C": "@private:classes/C"
+  },
+  "expected": {
+    "training_split_regions": 139936,
+    "validation_split_regions": 24146,
+    "distal": 107694,
+    "columns": 28524,
+    "current": 24759,
+    "inner": 2500,
+    "sentinel": 1024,
+    "inner_windows": 633,
+    "A": 7458,
+    "B": 63908,
+    "C": 17826
+  },
+  "rules": {
+    "pass_length": "current_set",
+    "pass_length_note": "@private:rules/pass_length_note",
+    "loss_scale": "arm_set",
+    "loss_scale_note": "@private:rules/loss_scale_note",
+    "added_ranking_weight": 0.0,
+    "added_ranking_weight_note": "@private:rules/added_ranking_weight_note"
+  },
+  "inputs": {
+    "trainer_prepared": "/HOUND_DATA/cross_species/hound_v3_stage2_reopen/coverage_reopen_8fc2285d5a31/coverage_reopen/mouse.npz",
+    "trainer_prepared_sha": "dc6ba8a6473df2457958f7c76addf33ab4f63f8c23d5cf826489700c462eb4f2",
+    "cell_ids": "/HOUND_WORK/rebuild/v1/prepared.npz",
+    "events_dir": "/HOUND_WORK/rebuild/v1/events",
+    "recount_train_sha": "385ab20c845957d10d69c7ee5161254b2dc69ee5fd01dfc78f5a914c3c78583b",
+    "peaks_train_sha": "2c4ff9f55637d0b6fcb00f0c30c59838e8218397d4141bb1077636b8a3a3cf0f",
+    "manifest": "/HOUND_DATA/mouse/adult/mcgill_multiome/cleanstart/baseline_v2/borzoi_v1/rna_genomic_v1/peak_manifest.csv.gz",
+    "gtf": "/HOUND_WORK/rebuild/v1/regions/gencode.vM25.annotation.gtf.gz",
+    "gtf_sha": "e6c9704cb5832b8a1c71431ecac9ea30057377c72cdc9a12dc5d0405ab066d5a",
+    "parent_configs": "/HOUND_WORK/mirror/HOUND_CODE/configs"
+  },
+  "output": "/HOUND_WORK/rebuild/v1/regions",
+  "launcher": "scripts/802_hound_regions_train.py",
+  "baseline_reference": {
+    "note": "@private:baseline_reference/note",
+    "pass0_inner_profile": {
+      "42": "@private:baseline_reference/pass0_inner_profile/42",
+      "43": "@private:baseline_reference/pass0_inner_profile/43",
+      "44": "@private:baseline_reference/pass0_inner_profile/44"
+    },
+    "pass1_inner_profile": {
+      "42": "@private:baseline_reference/pass1_inner_profile/42",
+      "43": "@private:baseline_reference/pass1_inner_profile/43",
+      "44": "@private:baseline_reference/pass1_inner_profile/44"
+    },
+    "seed44_pass1": {
+      "training_profile": "@private:baseline_reference/seed44_pass1/training_profile",
+      "sentinel_profile": "@private:baseline_reference/seed44_pass1/sentinel_profile",
+      "gpu": "A6000 (ins092)"
+    },
+    "selected_pass": {
+      "42": 13,
+      "43": 19,
+      "44": 24
+    },
+    "cross_gpu_model_tolerance": {
+      "pass0": 1e-06,
+      "pass1": 0.0005
+    }
+  },
+  "scoring": {
+    "scorecard": "@private:scoring/scorecard",
+    "score_every_pass": true,
+    "pairing": "@private:scoring/pairing",
+    "readouts": {
+      "selected": "@private:scoring/readouts/selected",
+      "pass42": "@private:scoring/readouts/pass42",
+      "matched_exposure": "@private:scoring/readouts/matched_exposure",
+      "class_matched": "@private:scoring/readouts/class_matched"
+    },
+    "no_effect": {
+      "note": "@private:scoring/no_effect/note",
+      "families": [
+        "mouseonlygtev",
+        "mouseonlygt"
+      ],
+      "metrics": [
+        "pooled_r_fraction",
+        "peak_r_wc",
+        "subtype_r"
+      ],
+      "condition3_metrics": [
+        "peak_r_wc",
+        "subtype_r"
+      ],
+      "selected_window": [
+        11,
+        33
+      ],
+      "draws": 200000,
+      "seed": 42,
+      "k": 2.25,
+      "k_note": "@private:scoring/no_effect/k_note",
+      "old_thresholds": {
+        "peak_r_wc": -0.0004,
+        "subtype_r": -0.004
+      }
+    },
+    "quality_code": {
+      "note": "@private:scoring/quality_code/note",
+      "script": "scripts/802b_hound_regions_quality.py",
+      "script_sha": "c9a4eb228ca7d533269facd92c73cf3f1297942a6d5793791e6b23a2d64d74eb",
+      "covariates": [
+        "sample",
+        "frip",
+        "atac_fragments",
+        "fragtk_TSS_enrichment",
+        "fragtk_Nucleosome_signal"
+      ],
+      "library_indicator": "da3",
+      "log_covariates": [
+        "atac_fragments"
+      ],
+      "rate_weighted_copies": true,
+      "rate_weighted_copies_note": "@private:scoring/quality_code/rate_weighted_copies_note",
+      "bootstrap_draws": 1000,
+      "survival_fraction": 0.5,
+      "condition5_readouts": [
+        "selected",
+        "pass42"
+      ],
+      "planted_multiplier": 1.0,
+      "planted_tolerance": 0.25,
+      "planted_tolerance_note": "@private:scoring/quality_code/planted_tolerance_note",
+      "known_answer_passes": [
+        [
+          42,
+          13
+        ],
+        [
+          42,
+          42
+        ],
+        [
+          43,
+          19
+        ],
+        [
+          43,
+          42
+        ]
+      ],
+      "stored_counts_source": "cross_species/hound_local_program_diagnostic/v1",
+      "gtf_local": "data/reference_20261115/gencode.vM25.annotation.gtf.gz",
+      "prediction_source": "/HOUND_DATA/cross_species/hound_conditioning/cluster/arm_{arm}_seed{seed}/{arm}/epoch_{epoch}_development.npz",
+      "download_dir": "data/hound_regions_quality_downloads"
+    },
+    "bar_for_real": {
+      "units": "percentage points of pooled_r_fraction",
+      "1_gain": "@private:scoring/bar_for_real/1_gain",
+      "2_every_seed": "@private:scoring/bar_for_real/2_every_seed",
+      "3_no_loss_elsewhere": "@private:scoring/bar_for_real/3_no_loss_elsewhere",
+      "3_thresholds": {
+        "selected": {
+          "peak_r_wc": "@private:scoring/bar_for_real/3_thresholds/selected/peak_r_wc",
+          "subtype_r": "@private:scoring/bar_for_real/3_thresholds/selected/subtype_r"
+        },
+        "pass42": {
+          "peak_r_wc": "@private:scoring/bar_for_real/3_thresholds/pass42/peak_r_wc",
+          "subtype_r": "@private:scoring/bar_for_real/3_thresholds/pass42/subtype_r"
+        }
+      },
+      "3_thresholds_note": "@private:scoring/bar_for_real/3_thresholds_note",
+      "4_known_answers": "every known-answer check passed (prepare, rehearsal, identity run, per-run pass-0 loss)",
+      "5_quality_artifact_check": "@private:scoring/bar_for_real/5_quality_artifact_check",
+      "wording": "@private:scoring/bar_for_real/wording"
+    }
+  }
+}

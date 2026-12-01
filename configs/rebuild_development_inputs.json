@@ -1,0 +1,65 @@
+{
+  "purpose": "@private:purpose",
+  "data_root": "private_data",
+  "counts": "mouse/adult/mcgill_multiome/cleanstart/baseline_v2/da2_42",
+  "manifest": "mouse/adult/mcgill_multiome/cleanstart/baseline_v2/borzoi_v1/rna_genomic_v1/peak_manifest.csv.gz",
+  "cache_run": "da2_42",
+  "source_output": "cross_species/hound_local_program_diagnostic/v1",
+  "original_prepared": "cross_species/hound_v3_stage3/new_qc_coverage/prepared.npz",
+  "totals_stand_in": "cross_species/hound_motif_evolution/hound_motif_evolution_e4a22c6de629/control/epoch_7_development.npz",
+  "totals_note": "@private:totals_note",
+  "runs_root": "cross_species/hound_conditioning/cluster",
+  "rates": "cross_species/hound_conditioning/stage_b_evaluation/rates",
+  "gate_table": "cross_species/hound_conditioning/stage_b_evaluation/n2_gallery/per_peak_gate.csv.gz",
+  "runs": [
+    {
+      "arm": "control",
+      "seed": 42,
+      "epoch": 0
+    },
+    {
+      "arm": "control",
+      "seed": 43,
+      "epoch": 0
+    },
+    {
+      "arm": "control",
+      "seed": 44,
+      "epoch": 0
+    },
+    {
+      "arm": "control",
+      "seed": 42,
+      "epoch": 7
+    }
+  ],
+  "thinning_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "min_heldout_fragments": 40,
+  "min_ceiling": 0.25,
+  "seed": 42,
+  "known_answers": {
+    "train_counts_identical": true,
+    "development_shape": [
+      3114,
+      24146
+    ],
+    "arm": "control_s42_e0",
+    "nll_heldout": "@private:known_answers/nll_heldout",
+    "nll_tol": 1e-06,
+    "pooled_r_fraction_heldout": "@private:known_answers/pooled_r_fraction_heldout",
+    "fraction_tol": 0.0005,
+    "n_gated": 1894
+  },
+  "output": "docs/rebuild_development_inputs"
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/calico/borzoi/main/data/sequences_mouse.bed.gz",
+    "sha256": "197647b00a3cd1de5a1073837c8576faadd32c5d4e5280211b73561f37f8cea4",
+    "target": "vendor/borzoi_splits/sequences_mouse.bed.gz"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/gagneurlab/scooby/061b7a2275a5f8f5ffb53ae6f7f2d34e3622a7ee/scripts/train_multiome.py",
+    "target": "vendor/scooby/train_multiome.py",
+    "sha256": "a73dbbf377dafeb65e4411b87e043ffc6ef70feae9a160fd0d51bd5af9000fae"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/simslab/consensus_scHPF_wrapper/d5cda6cc2df7f39821cf41cd361ed6bba086071d/scHPF_consensus.py",
+    "target": "vendor/gene_programs/consensus_scHPF_wrapper_scHPF_consensus.py",
+    "sha256": "b7adda77ddbe6d270c90f5aaa1312d5c4e14e72ba7057fa68debabdc66cf83aa"
+  }
+]

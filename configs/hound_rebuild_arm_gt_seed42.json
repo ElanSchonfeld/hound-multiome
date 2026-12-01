@@ -1,0 +1,178 @@
+{
+  "experiment": "hound_motif_evolution",
+  "seed": 42,
+  "sealed_fold": 3,
+  "readiness_config": "configs/hound_v3_stage2_readiness.json",
+  "data_root": "/HOUND_DATA/cross_species/hound_v3_stage2",
+  "preparation_directory": "training_preparation_v1",
+  "source_run": "hound_v2_85c7e865ec44",
+  "source_member": 42,
+  "backbone": "@private:backbone",
+  "device": "cuda",
+  "context": 2048,
+  "length": 501,
+  "source_species": [],
+  "lineages": [
+    "SN SOX6 Dopa",
+    "SN-VTR CALB1 Dopa",
+    "SN-VTR GAD2 Dopa"
+  ],
+  "expected_cells": {
+    "Human": 1061,
+    "Macaque": 3732,
+    "Marmoset": 2085
+  },
+  "include_screen_candidates": false,
+  "maximum_peaks_per_species": 50000,
+  "inner_fraction": 0.1,
+  "tss_flank": 2000,
+  "minimum_positive_cells": 20,
+  "minimum_peak_counts": 50,
+  "minimum_excess_dispersion": 0.0,
+  "microstate_target_cells": 40,
+  "microstate_max_per_library": 8,
+  "reliability_seeds": [
+    42,
+    43,
+    44
+  ],
+  "minimum_split_correlation": 0.1,
+  "coverage_zero_sd_ratio": 0.1,
+  "coverage_full_sd_ratio": 0.5,
+  "minimum_factor_gene_weight_coverage": 0.35,
+  "minimum_mouse_mask_retention_r": 0.85,
+  "ortholog_profile_cosine": 0.5,
+  "ortholog_ridge": 1.0,
+  "ortholog_minimum_active_cells": 20,
+  "consistency_weight": 0.05,
+  "profile_auxiliary_weight": 2.5,
+  "epochs_joint": 40,
+  "epochs_polish": 2,
+  "mouse_peaks_per_joint_epoch": 49588,
+  "primate_peaks_per_joint_epoch": "positive_reliability_once",
+  "species_balance": "@private:species_balance",
+  "lineage_balance": "@private:lineage_balance",
+  "polish_lr_multiplier": 0.2,
+  "polish_trainable": "head_only",
+  "attention_rank": 32,
+  "adapter_lr": 3e-05,
+  "stem_lr": 3e-06,
+  "head_lr": 1e-05,
+  "head_weight_decay": 0.0,
+  "weight_decay": 0.01,
+  "adapter_dropout": 0.1,
+  "gradient_clip": 1.0,
+  "lr_ramp_updates": 50,
+  "batch": 64,
+  "microbatch": 64,
+  "checkpoint_updates": 128,
+  "shift_max": 32,
+  "training_rc_probability": 0.5,
+  "tta_shifts": [
+    -32,
+    0,
+    32
+  ],
+  "tta_rc": [
+    false,
+    true
+  ],
+  "tta_background_seeds": [
+    1042
+  ],
+  "genomic_flanks_allowed": false,
+  "initial_parity_peaks": 1024,
+  "sentinel_relative_tolerance": 0.01,
+  "phase_cu_cap": 12.0,
+  "reserve_cu": 10.0,
+  "bootstrap_draws": 1000,
+  "matched_control": "@private:matched_control",
+  "selection": "@private:selection",
+  "resources": {
+    "Human": {
+      "genome": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.2bit",
+      "gtf": "https://ftp.ensembl.org/pub/release-116/gtf/homo_sapiens/Homo_sapiens.GRCh38.116.gtf.gz",
+      "aliases": "hg38.chromAlias.txt"
+    },
+    "Macaque": {
+      "genome": "https://hgdownload.soe.ucsc.edu/goldenPath/rheMac10/bigZips/rheMac10.2bit",
+      "gtf": "https://ftp.ensembl.org/pub/release-116/gtf/macaca_mulatta/Macaca_mulatta.Mmul_10.116.gtf.gz",
+      "aliases": "rheMac10.chromAlias.txt"
+    },
+    "Marmoset": {
+      "genome": "https://hgdownload.soe.ucsc.edu/hubs/GCA/011/100/555/GCA_011100555.2/GCA_011100555.2.2bit",
+      "gtf": "https://ftp.ensembl.org/pub/release-116/gtf/callithrix_jacchus/Callithrix_jacchus.mCalJac1.pat.X.116.gtf.gz",
+      "aliases": "GCA_011100555.2.chromAlias.txt"
+    }
+  },
+  "primate_selection_scope": "Only positive split-cell-reliability macaque/marmoset training peaks, once per joint epoch; no human profile supervision.",
+  "inference_microbatch": 64,
+  "consistency_pairs_per_update": 2,
+  "epochs": 7,
+  "arms": {
+    "joint": 2.5,
+    "mouse_control": 2.5
+  },
+  "consistency_gradient_max_ratio": 1.0,
+  "microstate_minimum_aux_cells": 10,
+  "sequence_read_block_bp": 8000000,
+  "consistency_objective": "symmetric_infonce",
+  "consistency_temperature": 0.2,
+  "reuse_control_run": null,
+  "additive": {
+    "minimum_reliability": 0,
+    "primate_batch": 64,
+    "trunk_gradient_ratio": 0.35,
+    "gradient_check_peaks": 256,
+    "ledger_source_run": "hound_v3_stage2_dcf95198086f",
+    "readouts": "independent mouse, macaque, marmoset heads initialized from exact profile42",
+    "clipping": "@private:additive/clipping",
+    "augmentation": "Preserve primary RNG state across deterministically seeded auxiliary forwards.",
+    "endpoints": "@private:additive/endpoints"
+  },
+  "cohort": "new_qc",
+  "continuation_run": "start_seed42",
+  "continuation_checkpoint_sha": null,
+  "continuation_predictions_sha": null,
+  "continuation_count_sha": null,
+  "success_criteria": {
+    "primary": "@private:success_criteria/primary",
+    "historical_comparisons": "Report against new-QC frozen mouse-only and additive baselines separately.",
+    "orthologs": "@private:success_criteria/orthologs"
+  },
+  "count_cache_source_run": "hound_cross_species_coverage_5e79de5915e0",
+  "ortholog_confidence_policy": "@private:ortholog_confidence_policy",
+  "campaign_cu_cap": 30.0,
+  "motif": {
+    "enabled": false,
+    "bins": 16,
+    "width": 64,
+    "feature_report_sha": "09b3772642ef510401f7cc46ed60a28a3229609d96e9925be274eab1071bb5f8"
+  },
+  "campaign_allocations": {
+    "first_comparisons": 12,
+    "repeat_seeds": 12,
+    "setup_restarts": 6
+  },
+  "trainer_base_sha": "9c81767051c1c38c9d7f66a8d66874c13286a4221e44aedce5836f5a1a8d9892",
+  "campaign_start_balance": 111.92,
+  "arm_change": null,
+  "native_reference": null,
+  "scratch": {
+    "epochs_joint": 40,
+    "head_init_std": 0.001,
+    "parent_config": "configs/hound_arm_control_seed42.json",
+    "launcher": "scripts/834_hound_rebuild_train.py",
+    "note": "@private:scratch/note",
+    "start": "genome_tuned"
+  },
+  "sealed_test_open": false,
+  "rebuild": {
+    "recipe": "gt",
+    "variant": "gt",
+    "base_config": "configs/hound_rebuild_stage3_base.json",
+    "write_start_threads": 8,
+    "parent_config": "configs/hound_arm_mouseonlygt_seed42.json",
+    "note": "@private:rebuild/note"
+  }
+}

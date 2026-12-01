@@ -1,0 +1,168 @@
+{
+  "purpose": "@private:purpose",
+  "data_root": "/HOUND_WORK",
+  "out_root": "/HOUND_WORK/mouse_rna/814",
+  "inputs": {
+    "gex_h5ad": "mouse_rna/826/mouse_hound_gex.h5ad",
+    "gex_counts_layer": "counts",
+    "gex_gene_id_column": "gene_ids",
+    "gex_celltype_column": "primary_subtype",
+    "obs_batch": "sample",
+    "gtf": "private_data/_reference/refetch_20261114/gencode.vM25.annotation.gtf.gz",
+    "sequences_bed": "scooby/sequences_mouse.bed.gz",
+    "checked_2026-11-26": "@private:inputs/checked_2026-11-26"
+  },
+  "prepare": {
+    "note": "@private:prepare/note",
+    "hound_prepared": {
+      "path": "private_data/cross_species/hound_v3_stage3/new_qc_coverage/prepared.npz",
+      "sha256": "dc6ba8a6473df2457958f7c76addf33ab4f63f8c23d5cf826489700c462eb4f2"
+    },
+    "expected_fit": 2560,
+    "expected_heldout": 554,
+    "pooled_cells": {
+      "path": "private_data/mouse/adult/mcgill_multiome/cleanstart/baseline_v2/borzoi_v1/rna_genomic_v1/pooled/cells.csv",
+      "sha256": "c25b22fce6b4613380f909f83bc93957a3221e564cd649352ce17614f99c55e2"
+    },
+    "tenx_h5": {
+      "da2": {
+        "path": "private_data/mouse/adult/gaertner_elife/atac/ATAC/mcgill/2mo8Da-2/filtered_feature_bc_matrix.h5",
+        "sha256": "cf89aa1e2a93a78fe5ef3968c1dd064365f758fb753f87fe6c7560514289cac7"
+      },
+      "da3": {
+        "path": "private_data/mouse/adult/mcgill_multiome/2mo8Da-3/2mo8Da-3/filtered_feature_bc_matrix.h5",
+        "sha256": "8b16291f7ef78ff233a6135d8fd28725e4ad74c1d6ded817ca4e57bb3d5e7eae"
+      }
+    },
+    "feature_type": "Gene Expression",
+    "recorded_205_mask": {
+      "heldout_overlap": "@private:prepare/recorded_205_mask/heldout_overlap",
+      "missing_coordinate": "@private:prepare/recorded_205_mask/missing_coordinate",
+      "source": "@private:prepare/recorded_205_mask/source"
+    },
+    "report": "mouse_rna/826/build.json",
+    "check_report": "mouse_rna/826/check.json"
+  },
+  "consensus_wrapper": {
+    "path": "vendor/gene_programs/consensus_scHPF_wrapper_scHPF_consensus.py",
+    "source": "@private:consensus_wrapper/source",
+    "sha256": "b7adda77ddbe6d270c90f5aaa1312d5c4e14e72ba7057fa68debabdc66cf83aa"
+  },
+  "seed": 42,
+  "restart_seeds_head": [
+    42,
+    123,
+    2026
+  ],
+  "mask": {
+    "heldout_folds": [
+      "fold3",
+      "fold4"
+    ],
+    "gtf_feature": "gene",
+    "rule": "@private:mask/rule"
+  },
+  "split": {
+    "given_column": "hound_split",
+    "source": "HOUND new-QC cohort (536): prepared.npz fit rows -> fit (2,560), val rows -> heldout (554); obs column written by 826"
+  },
+  "genes": {
+    "minimum_fitting_detection_fraction": 0.01,
+    "minimum_fitting_cells": 3,
+    "note": "@private:genes/note"
+  },
+  "select": {
+    "k_grid": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      32,
+      40,
+      48,
+      64
+    ],
+    "epsilon": 0.5,
+    "seed": 42,
+    "restarts": 1,
+    "max_iter": 1000,
+    "min_iter": 30,
+    "check_freq": 10,
+    "chunk_rows": 512,
+    "overdispersion_max_ratio": null,
+    "rule": "@private:select/rule",
+    "note": "@private:select/note"
+  },
+  "select_range": {
+    "draws": 5,
+    "rule": "@private:select_range/rule",
+    "note": "@private:select_range/note"
+  },
+  "fit": {
+    "k_grid": "range",
+    "k_grid_note": "@private:fit/k_grid_note",
+    "restarts": 20,
+    "max_iter": 300,
+    "min_iter": 10,
+    "check_freq": 5,
+    "top_models_per_k": 5,
+    "minimum_cluster_size": 5,
+    "consensus_cv_genes": 1000,
+    "knn_fraction": 0.25,
+    "knn_minimum": 5,
+    "walktrap_steps": 4,
+    "walktrap_extra_clusters": 2,
+    "refit_local_max_iter": 1,
+    "refinement_iterations": 150,
+    "refinement_stopping": "@private:fit/refinement_stopping",
+    "projection_max_iter": 50,
+    "note": "@private:fit/note"
+  },
+  "compare": {
+    "note": "@private:compare/note",
+    "old_usage": {
+      "path": "private_data/mouse/adult/mcgill_multiome/cleanstart/baseline_v2/borzoi_v1/rna_genomic_v1/pooled/schpf/usage.csv.gz",
+      "sha256": "f3ddbb15da83dcdae5accc5e2b1dd22d5f7a6305f3f190d521a5541ebf8d5d94"
+    },
+    "old_gene_scores": null,
+    "new_arm": "heldout",
+    "match_cells": "fit",
+    "permutations": 200,
+    "seed": 42,
+    "null_quantile": 0.99,
+    "output": "mouse_rna/827"
+  },
+  "rehearsal": {
+    "directory": "rehearsal",
+    "cells": 2000,
+    "seed": 42,
+    "overrides": {
+      "select": {
+        "k_grid": [
+          2,
+          4,
+          8
+        ],
+        "max_iter": 60
+      },
+      "fit": {
+        "k_grid": "range",
+        "restarts": 4,
+        "max_iter": 40,
+        "top_models_per_k": 3,
+        "minimum_cluster_size": 2,
+        "refinement_iterations": 20,
+        "projection_max_iter": 20
+      },
+      "select_range": {
+        "draws": 3
+      }
+    },
+    "note": "@private:rehearsal/note"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "purpose": "@private:purpose",
+  "reproducibility_commit": "8f4eefbecf15e2e2a3cef433893086bc18505c40",
+  "prepared": "cross_species/hound_local_program_diagnostic/v1/prepared.npz",
+  "samples": {
+    "da2": "mouse/adult/gaertner_elife/atac/ATAC/mcgill/2mo8Da-2",
+    "da3": "mouse/adult/mcgill_multiome/2mo8Da-3/2mo8Da-3"
+  },
+  "output": "mouse/adult/mcgill_multiome/cleanstart/baseline_v2/borzoi_v1/accessibility_genomic_v2/scooby_cluster/faithful_data",
+  "bam_tag": "xf",
+  "bam_tag_value": 25,
+  "barcode_tag": "CB",
+  "umi_tag": "UB",
+  "genome": "mm10",
+  "cells_note": "@private:cells_note"
+}

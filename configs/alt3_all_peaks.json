@@ -1,0 +1,25 @@
+{
+  "_registration": "@private:_registration",
+  "_why_scoring_moves_to_held_nuclei": "@private:_why_scoring_moves_to_held_nuclei",
+  "_why_selection_is_unchanged": "@private:_why_selection_is_unchanged",
+  "_why_not_4371_nuclei": "@private:_why_not_4371_nuclei",
+  "universe": "train (139,936) + fold 4 (24,146) eligible peaks of cache_run da2_42; fold 3 never read",
+  "hound": "@private:hound",
+  "arms": {
+    "ALT3 fold4 only": "ALT3 published rule restricted to the old 24,146 peaks. The baseline.",
+    "ALT3 all peaks": "ALT3 published rule (Moran z >= 2 on half A, then rank(ALT2 residual) + rank(HOUND ratio)) on all 164,082 peaks.",
+    "ALT2 all peaks": "same gate, ALT2 residual alone. Measures what HOUND adds at scale.",
+    "ALT3 + HOUND spread": "@private:arms/ALT3 + HOUND spread",
+    "ALT3 + observed spread": "@private:arms/ALT3 + observed spread"
+  },
+  "picks_per_subtype": 6,
+  "min_subtype_nuclei": 25,
+  "primary_endpoint": "@private:primary_endpoint",
+  "secondary": [
+    "the three components separately, as counts of picks",
+    "@private:secondary/1",
+    "@private:secondary/2"
+  ],
+  "decision": "@private:decision",
+  "_not_claimed": "@private:_not_claimed"
+}

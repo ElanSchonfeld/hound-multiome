@@ -1,0 +1,88 @@
+{
+  "purpose": "@private:purpose",
+  "root": "/HOUND_WORK",
+  "data": "private_data",
+  "out": "hound_rebuild",
+  "programs_k": 40,
+  "inputs": {
+    "head_inputs": "data:mouse/adult/mcgill_multiome/cleanstart/baseline_v2/borzoi_v1/accessibility_genomic_v2/head_inputs/head_inputs.npz",
+    "reference_prepared": "data:cross_species/hound_v3_stage3/new_qc_coverage/prepared.npz",
+    "stage3_prepared": "data:cross_species/hound_v3_stage2_reopen/coverage_reopen_8fc2285d5a31/coverage_reopen/mouse.npz",
+    "pooled_cells": "data:mouse/adult/mcgill_multiome/cleanstart/baseline_v2/borzoi_v1/rna_genomic_v1/pooled/cells.csv",
+    "original_usage": "data:mouse/adult/mcgill_multiome/cleanstart/baseline_v2/borzoi_v1/rna_genomic_v1/pooled/schpf/usage.csv.gz",
+    "peak_manifest": "data:mouse/adult/mcgill_multiome/cleanstart/baseline_v2/borzoi_v1/rna_genomic_v1/peak_manifest.csv.gz",
+    "da2_cells": "data:mouse/adult/mcgill_multiome/cleanstart/baseline_v2/da2_42/cells.csv",
+    "da2_counts": "data:mouse/adult/mcgill_multiome/cleanstart/baseline_v2/da2_42/counts.npz",
+    "checkpoint_dir": "data:mouse/adult/mcgill_multiome/cleanstart/baseline_v2/borzoi_v1/checkpoint",
+    "genome": "data:_reference/refetch_20261114/genome.bgzf.fa.gz",
+    "tokens": "data:cross_species/hound_v3_stage2_reopen/from_drive/shortened_7e7c605458a0/tokens4096.npy",
+    "october_reference": "@private:inputs/october_reference",
+    "october_v2": "data:mouse/adult/mcgill_multiome/cleanstart/baseline_v2/borzoi_v1/accessibility_genomic_v2",
+    "october_count": "data:cross_species/hound_v3_stage2_reopen/from_drive/hound_v2_85c7e865ec44/count_42",
+    "usage": "neurips/829/programs/k40/usage.csv.gz",
+    "theta": "neurips/829/registered/readout/k40/theta.npy",
+    "theta_complete": "neurips/829/registered/readout/k40/complete.json",
+    "rung0_rates": "neurips/829/registered/rates/k40.npy",
+    "panel_prepared": "neurips/829/panel_inputs/v1_events/prepared.npz",
+    "train_features": "neurips/829_features/cpu/train_features.npy",
+    "train_peaks": "neurips/829_features/cpu/train_peaks.csv",
+    "train_assemble": "neurips/829_features/cpu/assemble.json"
+  },
+  "train_features_sha256": "a82cf598c0c20de407ae1adca58bd651ea55d111d52c08dd7ec96f4112654624",
+  "checkpoint_sha256": "4e5dd67d1f58696457347d7dbe36f55b612d518bc32288f8c6da9f5d54bbb986",
+  "october_reference_sha256": "fbe3de83204e0a9ff2f7776ec8bffb1e16a08c7f6ca79689a737309d9f5d359c",
+  "cpu_threads": 8,
+  "deadline_margin_s": 600,
+  "stage2": {
+    "tower": true,
+    "lr": 0.0003,
+    "accum": 4,
+    "clip": 1.0,
+    "warmup": 50,
+    "monitor_every": 25,
+    "passes": 2,
+    "seed": 42,
+    "pilot_windows": 2000,
+    "extensions": [
+      2000,
+      4000,
+      1373
+    ],
+    "monitor_windows": 20,
+    "expected_training_windows": 9393,
+    "pass_windows": 9373,
+    "order_name": "pass1_order",
+    "order_rule": "@private:stage2/order_rule",
+    "source": "@private:stage2/source"
+  },
+  "known_answer_stage2": {
+    "record": "docs/hound_v1/baseline_metrics.json",
+    "tolerance": 0.0005,
+    "rule": "@private:known_answer_stage2/rule",
+    "shards": 8
+  },
+  "rehearsal": {
+    "smoke_windows": 5,
+    "monitor_every": 1,
+    "note": "@private:rehearsal/note"
+  },
+  "count": {
+    "base_config": "configs/hound_v2.json",
+    "seed": 42,
+    "rate": 0.0001,
+    "october_best_sha256": "354e973b63a02bd5026e8e879546d718191c7d563cc73c22415f577f363bd694",
+    "october_predictions_sha256": "d6d90afdc7d7301f722855cb27dcdf176cd5a21c727a3ab4642736f5ba6f5be7",
+    "known_answer_columns": {
+      "rehearsal": 8,
+      "production": 512
+    },
+    "known_answer_tolerance": 0.001,
+    "known_answer_rule": "@private:count/known_answer_rule",
+    "unused_in_count_mode": "@private:count/unused_in_count_mode",
+    "cohort": "stage3_new_qc_2560",
+    "selection": "hound_rebuild/selection/k40",
+    "fit_decision": "@private:count/fit_decision",
+    "inner_decision": "@private:count/inner_decision",
+    "split_known_answer": "429's own split must equal the count_split 835 recorded for the K = 40 selection (selection/k40/complete.json)."
+  }
+}

@@ -1,0 +1,14 @@
+name: hound-fragments
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - scipy
+  - pandas
+  - h5py
+  - pysam
+  - bedtools
+  - samtools
+  - pip:
+      - snapatac2==2.9.0

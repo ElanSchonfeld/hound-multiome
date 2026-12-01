@@ -1,0 +1,25 @@
+# Fresh RNA-only subclustering of CCA parent 5; no cell filtering or global refit.
+suppressPackageStartupMessages(library(Seurat))
+root <- normalizePath(Sys.getenv('HOUND_CODE', '.'))
+r <- file.path(root,'reports/step1/da23_v1')
+set.seed(42);future::plan('sequential')
+x <- readRDS(file.path(root,'data/processed/da23_v1/da23_cca.rds'))
+m <- read.csv(file.path(r,'metadata.csv'),row.names=1,check.names=FALSE)
+cells <- rownames(m)[m[['cca_1.2_42']]==5]
+stopifnot(length(cells)==613,all(m[cells,'sample'] %in% c('da2','da3')))
+x <- subset(x,cells=cells)
+x <- JoinLayers(x,assay='RNA')
+counts <- GetAssayData(x,assay='RNA',layer='counts')
+x <- CreateSeuratObject(counts,meta.data=m[colnames(counts),]);rm(counts);gc()
+x <- NormalizeData(x,normalization.method='LogNormalize',scale.factor=10000,verbose=FALSE)
+x <- FindVariableFeatures(x,selection.method='vst',nfeatures=1500,verbose=FALSE)
+x <- ScaleData(x,features=VariableFeatures(x),verbose=FALSE)
+x <- RunPCA(x,npcs=20,seed.use=42,verbose=FALSE)
+x <- FindNeighbors(x,reduction='pca',dims=1:20,k.param=15,verbose=FALSE)
+for (seed in c(42,123,2026)) {
+ x <- FindClusters(x,resolution=.5,random.seed=seed,cluster.name=paste0('rna_sub_',seed),verbose=FALSE)
+}
+write.csv(x[[]],file.path(r,'cluster5_subclusters.csv'))
+write.csv(Embeddings(x,'pca'),file.path(r,'cluster5_rna_pca.csv'))
+capture.output(sessionInfo(),file=file.path(r,'cluster5_subcluster_session.txt'))
+message('Parent 5: ',ncol(x),' nuclei, ',length(unique(x$rna_sub_42)),' RNA subclusters; no exclusions')

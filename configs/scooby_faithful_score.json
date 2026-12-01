@@ -1,0 +1,12 @@
+{
+  "purpose": "@private:purpose",
+  "prepared": "cross_species/hound_local_program_diagnostic/v1/prepared.npz",
+  "baseline": "mouse/adult/mcgill_multiome/cleanstart/baseline_v2",
+  "cache_run": "da2_42",
+  "targets": "mouse/adult/mcgill_multiome/cleanstart/baseline_v2/borzoi_v1/accessibility_genomic_v2/scooby_cluster",
+  "atac_track": 2,
+  "atac_track_note": "Per cell the model outputs RNA plus, RNA minus, ATAC, in that order.",
+  "atac_scale": 0.05,
+  "predict_cell_chunk": 512,
+  "rehearsal_windows": 2
+}

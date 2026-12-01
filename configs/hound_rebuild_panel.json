@@ -1,0 +1,47 @@
+{
+  "purpose": "@private:purpose",
+  "panel_root": "neurips/829/panel_inputs",
+  "source_output": "v1_events",
+  "gate_table": "per_peak_gate_events.csv.gz",
+  "seed": 42,
+  "min_heldout_fragments": 40,
+  "min_ceiling": 0.25,
+  "min_subtype_nuclei": 25,
+  "pseudocount_cpm": 1.0,
+  "split_seeds": [
+    42,
+    7,
+    101,
+    202,
+    303
+  ],
+  "bootstrap_draws": 1000,
+  "shuffle_draws": 5,
+  "parameters_source": "configs/mouse_k_sensitivity.json panel (= configs/hound_metric_panel_events.json); 829 registered panel",
+  "known_answer_arm": "rung0_k40",
+  "known_answer_fraction": "@private:known_answer_fraction",
+  "known_answer_tol": 1e-09,
+  "known_answer_source": "neurips/829/registered/panel_pending_gate/panel.csv row k40 (755 on the same rates)",
+  "arms": [
+    {
+      "name": "rung0_k40",
+      "family": "HOUND stage 1: frozen Borzoi + rung-0 readout, K=40",
+      "kind": "rung0"
+    },
+    {
+      "name": "stage2_pass1",
+      "family": "HOUND stage 2: genome tuning, pass 1",
+      "kind": "stage2",
+      "run": "trunk_tower_lr0.0003_acc4_clip1.0_wu50_ordered",
+      "reference": "rung0_k40"
+    },
+    {
+      "name": "stage2_pass2",
+      "family": "HOUND stage 2: genome tuning, pass 2",
+      "kind": "stage2",
+      "run": "trunk_tower_lr0.0003_acc4_clip1.0_wu50_ordered_rep9373",
+      "reference": "stage2_pass1"
+    }
+  ],
+  "stage3_reference": "stage2_pass2"
+}
